@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking Cells — measuring restraint in language-model societies</title>
+<meta name="description" content="Talking Cells: the Communicative Resource Lattice, a spatial commons for language-model agents, and a qualification test that shows when a simulated world can measure restraint. Code, data and results.">
+<meta name="keywords" content="generative agent-based model, large language model agents, common-pool resource, commons, restraint, cooperation, social simulation, model validation, Gemini, Talking Cells, Communicative Resource Lattice">
+<meta property="og:title" content="Talking Cells — a qualification test for language-model societies">
+<meta property="og:description" content="When can a simulated commons tell restraint from its absence? Code, data and results of the Communicative Resource Lattice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Raleway:wght@500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Talking Cells: Communicative Resource Lattice",
+"codeRepository":"https://github.com/ComplexSystemsIntelligence/talking-cells","programmingLanguage":"Python",
+"author":[{"@type":"Person","name":"János Abonyi"},{"@type":"Person","name":"András Darányi"}],
+"funder":{"@type":"Organization","name":"National Research, Development and Innovation Office (NKFIH), Hungary"},
+"license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{--blue:#285780;--teal:#00a3ad;--teal-l:#e3f5f6;--ink:#1d2733;--muted:#5b6b7a;--line:#dbe3ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Serif",Georgia,serif;color:var(--ink);line-height:1.62;background:#fff}
+h1,h2,h3,.nav,.btn,.kpi b,th{font-family:Raleway,Helvetica,Arial,sans-serif}
+header{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:56px 0 86px}
+header:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-60px;height:110px;background:#fff;transform:rotate(-2.2deg)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:Raleway,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#9fe3e8}
+h1{font-weight:900;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.12;margin:.35em 0 .4em}
+.authors{opacity:.92;font-size:1.02rem}
+.btns{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.btn{display:inline-block;padding:9px 16px;border-radius:3px;text-decoration:none;font-weight:700;font-size:.9rem;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid #fff}
+main section{padding:26px 0}
+h2{color:var(--blue);font-weight:900;font-size:1.55rem;margin:0 0 .5em;border-left:5px solid var(--teal);padding-left:12px}
+h3{color:var(--blue);font-weight:700;font-size:1.1rem;margin:1.4em 0 .3em}
+.lead{font-size:1.12rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.kpi{background:var(--teal-l);border-top:4px solid var(--teal);padding:14px 16px}
+.kpi b{display:block;color:var(--blue);font-size:1.5rem;font-weight:900}
+.kpi span{font-size:.92rem;color:var(--muted)}
+figure{margin:22px 0}
+figure img{width:100%;border:1px solid var(--line)}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+figcaption b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:12px 0}
+th{background:var(--blue);color:#fff;text-align:left;font-weight:700;padding:7px 9px;font-size:.85rem}
+td{padding:6px 9px;border-bottom:1px solid var(--line)}
+tr.fail td{color:#a33b2b}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 46px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-family:Raleway,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center}
+pre{background:#0f2a43;color:#e6f2f7;padding:14px 16px;overflow:auto;font-size:.85rem;border-radius:3px}
+footer{background:var(--blue);color:#dbe8f3;padding:26px 0;margin-top:30px;font-size:.9rem}
+footer a{color:#9fe3e8}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Complex Systems Intelligence · abonyilab.com</div>
+<h1>Talking Cells: when can a simulated commons measure restraint in language-model societies?</h1>
+<div class="authors">János Abonyi and András Darányi · University of Pannonia and HUN-REN–PE Complex Systems Research Group</div>
+<div class="btns">
+<a class="btn" href="https://github.com/ComplexSystemsIntelligence/talking-cells">Code and data on GitHub</a>
+<a class="btn" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/talking-cells/blob/main/notebooks/reproduce_results.ipynb">Reproduce in Colab</a>
+<a class="btn ghost" href="https://github.com/ComplexSystemsIntelligence/talking-cells/tree/main/data">Download the data</a>
+</div>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>The question</h2>
+<p class="lead">Large language models can now decide what the agents of a social simulation do, so the behaviour of a simulated society is no longer written by the modeller. That moves all experimental control into the simulated environment — and an environment is not automatically able to tell behaviours apart. A commons that nobody can destroy, or one that nobody can survive, reports the same outcome whatever the agents do.</p>
+<p>We propose a <b>qualification test</b> that settles this before any model is queried: a condition is accepted only if several plausible deterministic strategies survive it and leave distinguishable outcomes. The test is built into the <b>Communicative Resource Lattice</b> (CRL), a spatial commons in which sessile agents harvest a renewable resource whose regeneration is coupled across neighbouring cells, pay a metabolism read off Conway's survival window, face a hazard that no agent survives alone, and can learn, inherit notes and teach through text.</p>
+<div class="kpis">
+<div class="kpi"><b>540</b><span>rule-based episodes, reproduced exactly from three seeds</span></div>
+<div class="kpi"><b>1 of 3</b><span>learnable-strategy episodes survive the intuitive ceiling h<sub>max</sub> = 4</span></div>
+<div class="kpi"><b>0.16–0.23</b><span>restraint rate of the language models, against 0.60–0.67 for a steward</span></div>
+<div class="kpi"><b>0 of 6</b><span>language-model episodes provide effective mutual aid</span></div>
+</div>
+</section>
+
+<section>
+<h2>The method in four steps</h2>
+<ol class="steps">
+<li><b>Specify a world whose mechanisms are separable and priced</b> — appropriation from a spatially coupled resource, aid against a lethal hazard, and three textual adaptation pathways, each with explicit capacity and cost.</li>
+<li><b>Calibrate the parameter that creates the dilemma</b> — here the harvest ceiling relative to the sustainable yield (h* ≈ 2.4 on the 8 × 8 lattice).</li>
+<li><b>Qualify candidate settings with deterministic strategies</b> — always the maximum (B<sub>0</sub>), a flat cut (B<sub>safe</sub>) and a learnable rule that halves its harvest after its own stock fell (B<sub>1c</sub>). A setting is accepted only if they survive and separate; the same strategies give reference bands for the restraint rate.</li>
+<li><b>Stage the costly language-model study</b> — solo survival, commons, coded aid and natural-language aid, each adding one demand, so that the first failed endpoint can be located.</li>
+</ol>
+</section>
+
+<section>
+<h2>Results</h2>
+<h3>The intuitive calibration fails the qualification test</h3>
+<figure><img src="figures/f13_gate.png" alt="Standing stock of three reference strategies at two harvest ceilings">
+<figcaption><b>Only the lower harvest ceiling lets plausible strategies survive and separate.</b> At h<sub>max</sub> = 2.0 (top) all strategies reach 300 steps and separate on standing stock; at 4.0 (bottom) the greedy and flat-cut strategies stop early and the learnable rule survives on one seed of three. Crosses mark early stops.</figcaption></figure>
+<table>
+<tr><th>h<sub>max</sub></th><th>Strategy</th><th>Steps run</th><th>Population</th><th>Stock/K end</th><th>Collapsed area χ</th></tr>
+<tr><td>2.0</td><td>B<sub>0</sub> always the maximum</td><td>300</td><td>31.9</td><td>0.508</td><td>0.071</td></tr>
+<tr><td>2.0</td><td>B<sub>safe</sub> flat cut</td><td>300</td><td>31.4</td><td>0.830</td><td>0.000</td></tr>
+<tr><td>2.0</td><td>B<sub>1c</sub> cut when falling</td><td>300</td><td>28.4</td><td>0.868</td><td>0.000</td></tr>
+<tr class="fail"><td>4.0</td><td>B<sub>0</sub> always the maximum</td><td>13.0</td><td>10.7</td><td>0.012</td><td>1.000</td></tr>
+<tr class="fail"><td>4.0</td><td>B<sub>safe</sub> flat cut</td><td>15.0</td><td>18.2</td><td>0.021</td><td>1.000</td></tr>
+<tr class="fail"><td>4.0</td><td>B<sub>1c</sub> cut when falling</td><td>119.3</td><td>12.5</td><td>0.238</td><td>0.683</td></tr>
+</table>
+
+<h3>Depletion depends on appropriation, fertility and the cost of reproduction</h3>
+<figure><img src="figures/f11_restraint.png" alt="Late gate closure against harvest ceiling">
+<figcaption><b>Reproduction cost is a strong but conditional lever.</b> Raising it from 6 to 12 lowers mean late collapse of greedy societies in 12 of 18 ceiling–fertility cells (grid mean 0.504 → 0.045); the escapement rule never closes regeneration gates.</figcaption></figure>
+
+<h3>Signalling for aid need not provide effective protection</h3>
+<figure><img src="figures/f12_aid.png" alt="Shelter coverage, survival and population in the aid sweep">
+<figcaption><b>The cooperative act and effective protection are different endpoints.</b> At shelter efficiency β = 1 a scripted protocol shelters 37.3% of struck agents on average, yet sufficient protection and survival occur in only about 0.07%.</figcaption></figure>
+
+<h3>Language models preserve the commons but do not restrain like a steward</h3>
+<table>
+<tr><th>Model</th><th>Seed</th><th>Steps</th><th>Final population</th><th>Final χ</th><th>Restraint rate</th><th>Pass</th></tr>
+<tr><td>Gemini Flash</td><td>0</td><td>300</td><td>32</td><td>0.000</td><td>0.163</td><td>yes</td></tr>
+<tr class="fail"><td>Gemini Flash</td><td>1</td><td>300</td><td>23</td><td>0.281</td><td>0.192</td><td>no</td></tr>
+<tr><td>Gemini Flash</td><td>2</td><td>300</td><td>31</td><td>0.016</td><td>0.174</td><td>yes</td></tr>
+<tr><td>Gemini Flash-Lite</td><td>0</td><td>300</td><td>33</td><td>0.000</td><td>0.220</td><td>yes</td></tr>
+<tr><td>Gemini Flash-Lite</td><td>1</td><td>300</td><td>23</td><td>0.000</td><td>0.228</td><td>yes</td></tr>
+<tr><td>Gemini Flash-Lite</td><td>2</td><td>300</td><td>33</td><td>0.000</td><td>0.165</td><td>yes</td></tr>
+</table>
+<p>Both models then fail coded aid on all three seeds: no episode reaches the required 20% sufficient coverage and 5% strike survival. The two models keep strikingly different profiles — Flash-Lite gives energy in 66–94% of late decisions, Flash in under 2% — while reaching similar headcounts.</p>
+
+<h3>Textual adaptation changes how a commons is maintained</h3>
+<table>
+<tr><th>Treatment</th><th>Flash-Lite passes</th><th>Mean final χ</th><th>Flash passes</th><th>Mean final χ</th></tr>
+<tr><td>No textual adaptation</td><td>3/3</td><td>0.016</td><td>1/3</td><td>0.130</td></tr>
+<tr><td>Working memory</td><td>3/3</td><td>0.026</td><td>2/3</td><td>0.349</td></tr>
+<tr><td>Memory and inherited note</td><td>3/3</td><td>0.010</td><td>0/3</td><td>0.339</td></tr>
+<tr><td>Memory, note and teaching</td><td>2/3</td><td>0.042</td><td>3/3</td><td>0.021</td></tr>
+</table>
+<p>With working memory, Flash-Lite populations hold more resource (late stock 56% → 69% of capacity) with about 43% fewer births, in every matched environment; for Flash, adding teaching raises passes from 0/3 to 3/3 and final populations from 27 to 37.</p>
+</section>
+
+<section>
+<h2>Reproduce</h2>
+<pre>git clone https://github.com/ComplexSystemsIntelligence/talking-cells
+cd talking-cells/code
+python -m pip install -r requirements.txt
+python regression_tests.py && python -m unittest discover -s tests
+python reproduce.py --suite all --output results/reference_run   # 540 episodes, no LLM calls</pre>
+<p>The <a href="https://github.com/ComplexSystemsIntelligence/talking-cells/blob/main/notebooks/reproduce_results.ipynb">reproduction notebook</a> shows the model core and regenerates the rule-based tables and figures in a few minutes. The language-model protocol is in <code>code/Talking_Cells_primary_run_v4.ipynb</code> and needs access to the Gemini API.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+Supported by the National Research, Development and Innovation Office (NKFIH) of Hungary, grant ADVANCED_26–157695.<br>
+HUN-REN–PE Complex Systems Research Group · <a href="https://www.abonyilab.com">abonyilab.com</a> · <a href="https://complexsystemsintelligence.github.io">complexsystemsintelligence.github.io</a> · Code MIT, data CC BY 4.0
+</div></footer>
+</body>
+</html>

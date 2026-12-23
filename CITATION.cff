@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Talking Cells: the Communicative Resource Lattice and a qualification test for language-model societies"
+authors:
+  - family-names: Abonyi
+    given-names: János
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+    affiliation: "University of Pannonia; HUN-REN-PE Complex Systems Research Group"
+  - family-names: Darányi
+    given-names: András
+    orcid: "https://orcid.org/0000-0002-2968-3509"
+    affiliation: "University of Pannonia; HUN-REN-PE Complex Systems Research Group"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/talking-cells"
+url: "https://complexsystemsintelligence.github.io/talking-cells/"
+keywords: [generative agent-based modelling, large language models, common-pool resources, collective action, model validation]

@@ -1,0 +1,7 @@
+model,contrast,endpoint,n_pairs,mean_difference,paired_min,paired_max,bootstrap_lower,bootstrap_upper,resamples,analysis_seed,status
+gemini-2.5-flash-lite,W minus none,final gate fraction,3,0.010416666666666666,0.0,0.03125,0.0,0.03125,5000,20261030,retrospective descriptive
+gemini-2.5-flash-lite,W+G minus W,final gate fraction,3,-0.015625,-0.078125,0.015625,-0.078125,0.015625,5000,20261030,retrospective descriptive
+gemini-2.5-flash-lite,W+G+T minus W+G,final gate fraction,3,0.03125,-0.015625,0.109375,-0.015625,0.109375,5000,20261030,retrospective descriptive
+gemini-2.5-flash,W minus none,final gate fraction,3,0.21875,-0.203125,0.8125,-0.203125,0.8125,5000,20261030,retrospective descriptive
+gemini-2.5-flash,W+G minus W,final gate fraction,3,-0.010416666666666666,-0.484375,0.390625,-0.484375,0.390625,5000,20261030,retrospective descriptive
+gemini-2.5-flash,W+G+T minus W+G,final gate fraction,3,-0.3177083333333333,-0.484375,-0.109375,-0.484375,-0.109375,5000,20261030,retrospective descriptive
